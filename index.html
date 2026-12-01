@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geschenkfinder – das passende Geschenk in wenigen Klicks</title>
+<meta name="description" content="Wähle aus, für wen du schenkst, zu welchem Anlass und mit welchem Budget – und finde passende Geschenkideen.">
+<script>
+try{var t=localStorage.getItem('gf_theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}
+</script>
+<style>
+:root{--bg:#fbf8fa;--card:#fff;--ink:#2a1f2d;--mute:#6f6272;--line:#e9dfe6;--acc:#5b2a4e;--on:#fff;--soft:#f3ebf1;--gold:#a97f3c;color-scheme:light}
+:root[data-theme=dark]{--bg:#18121a;--card:#231a26;--ink:#f3ebf1;--mute:#b3a4b6;--line:#3a2d3e;--acc:#e8b4c8;--on:#2a1830;--soft:#2c2130;--gold:#d9b673;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,legend,.serif{font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:500}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:flex-end;gap:.5rem;padding:.8rem 1rem 0;max-width:1180px;margin:0 auto}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.88rem}
+.hero{text-align:center;padding:1.2rem 1rem 1.6rem;max-width:720px;margin:0 auto}
+h1{font-size:clamp(2.1rem,7vw,3.4rem);line-height:1.1;margin:.2rem 0 .6rem;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--mute);font-size:1.05rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1rem 3rem;display:grid;gap:1.4rem}
+@media(min-width:900px){.wrap{grid-template-columns:300px 1fr}aside{position:sticky;top:1rem;align-self:start;display:block!important}#ftoggle{display:none}}
+aside{display:none;background:var(--card);border:1px solid var(--line);border-radius:22px 22px 8px 22px;padding:1.2rem}
+aside.open{display:block}
+fieldset{border:0;margin:0 0 1.1rem;padding:0}
+legend{font-size:1.15rem;padding:0;margin-bottom:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:.3rem .8rem;font-size:.88rem}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.rng{display:grid;gap:.3rem}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.bud{font-size:.9rem;color:var(--mute)}
+#ftoggle{width:100%;padding:.7rem;border-radius:999px;background:var(--card)}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.bar select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.35rem .6rem}
+.note{font-size:.85rem;color:var(--mute);background:var(--soft);border-radius:12px;padding:.6rem .9rem;margin:0 0 1rem}
+.hint{background:var(--soft);border-left:3px solid var(--gold);border-radius:4px 14px 14px 4px;padding:.8rem 1rem;margin-bottom:1rem}
+.hint button{margin-top:.4rem;background:var(--acc);color:var(--on);border:0;border-radius:999px;padding:.35rem .9rem}
+h2{font-size:1.4rem;margin:1.6rem 0 .8rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(232px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 8px 20px;overflow:hidden;display:flex;flex-direction:column}
+.img{position:relative;aspect-ratio:1;background:var(--soft);display:grid;place-items:center;font-size:4.2rem}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.tip{position:absolute;left:.6rem;top:.6rem;background:var(--gold);color:#fff;border-radius:999px;padding:.1rem .65rem;font-size:.78rem;font-weight:600}
+.heart{position:absolute;right:.6rem;top:.6rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:1.1rem;line-height:1}
+.heart[aria-pressed=true]{color:#c2185b}
+.body{padding:1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.row{display:flex;gap:.7rem;align-items:center}
+.ring{--p:0;flex:none;width:2.9rem;height:2.9rem;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring span{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:.72rem;font-weight:700}
+.row small{color:var(--mute);line-height:1.25}
+.card h3{font-size:1.05rem;margin:0;line-height:1.3}
+.card p{margin:0;font-size:.9rem;color:var(--mute)}
+.btn{margin-top:auto;display:block;text-align:center;background:var(--acc);color:var(--on);padding:.65rem .8rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem}
+.empty{text-align:center;color:var(--mute);padding:2rem 1rem}
+footer{border-top:1px solid var(--line);padding:1.5rem 1rem;text-align:center;font-size:.85rem;color:var(--mute)}
+footer a{color:inherit;margin:0 .5rem}
+.dev{background:#fff4d6;color:#5a4400;text-align:center;padding:.5rem 1rem;font-size:.85rem}
+</style>
+</head>
+<body>
+<div id="dev" class="dev" hidden>Hinweis: Das sind Beispieldaten. Ersetze die Datei produkte.csv durch deine eigenen Produkte.</div>
+<div class="top">
+  <button class="ghost" id="mbtn" aria-pressed="false">♥ Merkzettel (<span id="mcount">0</span>)</button>
+  <button class="ghost" id="theme" aria-label="Hell oder dunkel umschalten">Hell/Dunkel</button>
+</div>
+<header class="hero">
+  <h1>Das passende Geschenk, ganz ohne Grübeln</h1>
+  <p>Sag uns, für wen du schenkst. Wir zeigen dir Ideen, die wirklich dazu passen.</p>
+</header>
+<div class="wrap">
+  <button class="ghost" id="ftoggle">Filter anzeigen</button>
+  <aside id="filters" aria-label="Filter"></aside>
+  <main>
+    <div class="bar">
+      <strong id="count" aria-live="polite"></strong>
+      <label>Sortieren: <select id="sort">
+        <option value="passt">Beste Treffer</option>
+        <option value="tipp">Top-Tipps zuerst</option>
+        <option value="auf">Preisklasse aufsteigend</option>
+        <option value="ab">Preisklasse absteigend</option>
+      </select></label>
+    </div>
+    <p class="note">Anzeige: Alle Produktlinks sind Affiliate-Links. Wenn du darüber bei Amazon kaufst, erhalte ich eine kleine Provision. Für dich ändert sich am Preis nichts.</p>
+    <div id="out"></div>
+    <noscript><p class="empty">Für den Geschenkfinder wird JavaScript benötigt.</p></noscript>
+  </main>
+</div>
+<footer>
+  <p>Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
+  <p><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></p>
+</footer>
+<script>
+const CFG=[
+ {k:'fuer_wen',t:'Für wen?',o:['Partner/in','Mutter','Vater','Kind','Freund/in','Kollege/in','Oma/Opa','Chef/in']},
+ {k:'anlass',t:'Anlass',o:['Geburtstag','Weihnachten','Hochzeit','Jahrestag','Valentinstag','Muttertag','Vatertag','Einzug','Dankeschön','Geburt','Abschied']},
+ {k:'alter',t:'Alter',o:['Kind','Teenager','Erwachsene','Senioren']},
+ {k:'interessen',t:'Interessen',o:['Kochen','Sport','Gaming','Lesen','Garten','Technik','Reisen','Basteln','Musik','Wellness','Haustiere','Mode','Wohnen','Kaffee und Tee','Filme und Serien','Fotografie','Spiele','Natur und Outdoor']}
+];
+const FULL=60, SIMILAR=30;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sel={};CFG.forEach(c=>sel[c.k]=new Set());
+let P=[],MAX=100,lo=0,hi=100,view='alle',shared=null,favs=[];
+try{favs=JSON.parse(localStorage.getItem('gf_favs')||'[]')}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('gf_favs',JSON.stringify(favs))}catch(e){}};
+const favIds=()=>shared||favs;
+const budgetOn=()=>lo>0||hi<MAX;
+
+function parseCSV(t){
+  t=t.replace(/^\uFEFF/,'');
+  const first=t.split(/\r?\n/)[0],d=first.split(';').length>first.split(',').length?';':',';
+  const rows=[];let r=[],c='',q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"')q=true;
+    else if(ch===d){r.push(c);c=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}
+    else c+=ch}
+  if(c||r.length){r.push(c);rows.push(r)}
+  const h=rows.shift().map(x=>x.trim().toLowerCase());
+  return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])));
+}
+function prep(r,i){
+  const t={};CFG.forEach(c=>t[c.k]=new Set((r[c.k]||'').split(/[|,]/).map(x=>x.trim().toLowerCase()).filter(Boolean)));
+  return {id:r.id||String(i+1),titel:r.titel||'Ohne Titel',link:/^https?:\/\//.test(r.link)?r.link:'#',bild:/^https?:\/\//.test(r.bild)?r.bild:'',
+    emoji:r.emoji||'🎁',preis:parseFloat(String(r.preis_ca).replace(',','.'))||0,tipp:/^(ja|x|1|true)$/i.test(r.tipp),text:r.beschreibung||'',t};
+}
+
+function score(p,ex){
+  if(!budgetOn()||ex==='budget'){}else if(p.preis<lo||p.preis>hi)return -1;
+  const act=CFG.filter(c=>c.k!==ex&&sel[c.k].size);
+  if(!act.length)return 100;
+  let s=0;
+  act.forEach(c=>{
+    if(!p.t[c.k].size){s+=.5;return}
+    const m=[...sel[c.k]].filter(v=>p.t[c.k].has(v.toLowerCase())).length;
+    if(m)s+=.7+.3*m/sel[c.k].size;
+  });
+  return Math.round(s/act.length*100);
+}
+const anyActive=()=>CFG.some(c=>sel[c.k].size)||budgetOn();
+
+function buildFilters(){
+  let h=CFG.map(c=>`<fieldset><legend>${c.t}</legend><div class="chips">${c.o.map(o=>`<button class="chip" aria-pressed="false" data-k="${c.k}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></fieldset>`).join('');
+  h+=`<fieldset><legend>Budget</legend><div class="rng"><div class="bud" id="bud"></div>
+  <input type="range" id="lo" min="0" max="${MAX}" step="5" value="0" aria-label="Mindestbudget">
+  <input type="range" id="hi" min="0" max="${MAX}" step="5" value="${MAX}" aria-label="Höchstbudget"></div></fieldset>
+  <button class="ghost" id="reset">Alle Filter zurücksetzen</button>`;
+  $('#filters').innerHTML=h;
+  $('#filters').addEventListener('click',e=>{
+    const b=e.target.closest('.chip');
+    if(b){const s=sel[b.dataset.k],v=b.dataset.v;s.has(v)?s.delete(v):s.add(v);b.setAttribute('aria-pressed',s.has(v));update()}
+    if(e.target.id==='reset')resetAll();
+  });
+  $('#lo').oninput=()=>{lo=+$('#lo').value;if(lo>hi){hi=lo;$('#hi').value=hi}update()};
+  $('#hi').oninput=()=>{hi=+$('#hi').value;if(hi<lo){lo=hi;$('#lo').value=lo}update()};
+}
+function syncChips(){
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',sel[b.dataset.k].has(b.dataset.v)));
+  $('#lo').value=lo;$('#hi').value=hi;
+}
+function resetAll(){CFG.forEach(c=>sel[c.k].clear());lo=0;hi=MAX;syncChips();update()}
+
+function card(x){
+  const p=x.p,fav=favIds().includes(p.id);
+  const img=p.bild?`<img src="${esc(p.bild)}" alt="${esc(p.titel)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+  const ring=x.s!=null&&anyActive()?`<div class="row"><div class="ring" style="--p:${x.s}"><span>${x.s}%</span></div><small>Passt zu deiner Auswahl</small></div>`:'';
+  return `<article class="card"><div class="img"><span aria-hidden="true">${esc(p.emoji)}</span>${img}${p.tipp?'<span class="tip">Top-Tipp</span>':''}
+  <button class="heart" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="Auf den Merkzettel">${fav?'♥':'♡'}</button></div>
+  <div class="body">${ring}<h3>${esc(p.titel)}</h3>${p.text?`<p>${esc(p.text)}</p>`:''}
+  <a class="btn" href="${esc(p.link)}" target="_blank" rel="sponsored nofollow noopener">Aktuellen Preis auf Amazon ansehen</a></div></article>`;
+}
+function sorter(){
+  const m=$('#sort').value;
+  return (a,b)=>m==='auf'?a.p.preis-b.p.preis:m==='ab'?b.p.preis-a.p.preis:m==='tipp'?(b.p.tipp-a.p.tipp||b.s-a.s):(b.s-a.s||b.p.tipp-a.p.tipp);
+}
+function update(){
+  $('#bud').textContent=budgetOn()?`${lo} € bis ${hi} €`:'Beliebig';
+  $('#mcount').textContent=favIds().length;
+  $('#mbtn').setAttribute('aria-pressed',view==='merk');
+  const out=$('#out');let h='';
+  if(view==='merk'){
+    const l=P.filter(p=>favIds().includes(p.id)).map(p=>({p,s:null}));
+    $('#count').textContent=shared?'Geteilter Merkzettel':'Dein Merkzettel';
+    h=`<p><button class="ghost" id="share">Merkzettel-Link kopieren</button> <button class="ghost" id="back">Zurück zur Auswahl</button></p>`;
+    h+=l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="empty">Noch nichts gemerkt. Tippe auf das Herz bei einer Idee, die dir gefällt.</p>';
+    out.innerHTML=h;return;
+  }
+  const all=P.map(p=>({p,s:score(p)})),on=anyActive();
+  const exact=all.filter(x=>x.s>=(on?FULL:0)).sort(sorter());
+  $('#count').textContent=`${exact.length} ${exact.length===1?'Idee':'Ideen'}`;
+  if(on&&exact.length<3){
+    const opts=[...CFG.filter(c=>sel[c.k].size).map(c=>({k:c.k,name:c.t.replace('?','')})),...(budgetOn()?[{k:'budget',name:'Budget'}]:[])];
+    let best=null;
+    opts.forEach(o=>{const n=P.filter(p=>score(p,o.k)>=FULL).length;if(!best||n>best.n)best={...o,n}});
+    if(best&&best.n>exact.length)h+=`<div class="hint">Nur ${exact.length} passende ${exact.length===1?'Idee':'Ideen'}. Wenn du „${esc(best.name)}“ weglässt, findest du ${best.n} Ideen.<br><button data-drop="${best.k}">„${esc(best.name)}“ weglassen</button></div>`;
+  }
+  h+=exact.length?`<div class="grid">${exact.map(card).join('')}</div>`:'<p class="empty">Dazu haben wir noch nichts Passendes. Lockere einen Filter oder schau bei den ähnlichen Ideen.</p>';
+  if(on&&exact.length<3){
+    const sim=all.filter(x=>x.s>=SIMILAR&&x.s<FULL).sort(sorter());
+    if(sim.length)h+=`<h2>Ähnliche Ideen</h2><div class="grid">${sim.map(card).join('')}</div>`;
+  }
+  out.innerHTML=h;
+}
+
+document.addEventListener('click',e=>{
+  const hb=e.target.closest('.heart');
+  if(hb){const id=hb.dataset.id;if(shared){favs=[...new Set([...favs,id])]}else favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];saveFavs();update();return}
+  const d=e.target.closest('[data-drop]');
+  if(d){const k=d.dataset.drop;if(k==='budget'){lo=0;hi=MAX}else sel[k].clear();syncChips();update()}
+  if(e.target.id==='share'){
+    const u=location.origin+location.pathname+'#merkzettel='+favIds().join(',');
+    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{e.target.textContent='Link kopiert'},()=>prompt('Link zum Kopieren:',u));
+  }
+  if(e.target.id==='back'){view='alle';shared=null;history.replaceState(null,'',location.pathname);update()}
+});
+$('#mbtn').onclick=()=>{view=view==='merk'?'alle':'merk';if(view==='alle')shared=null;update()};
+$('#sort').onchange=update;
+$('#ftoggle').onclick=()=>{const a=$('#filters').classList.toggle('open');$('#ftoggle').textContent=a?'Filter ausblenden':'Filter anzeigen'};
+$('#theme').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('gf_theme',n)}catch(e){}};
+
+fetch('produkte.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+  P=parseCSV(t).map(prep);
+  MAX=Math.max(50,Math.ceil(Math.max(0,...P.map(p=>p.preis))/10)*10);hi=MAX;
+  if(P.some(p=>p.link.includes('XXXX')))$('#dev').hidden=false;
+  const m=location.hash.match(/^#merkzettel=(.*)$/);
+  if(m){shared=m[1].split(',').filter(Boolean);view='merk'}
+  buildFilters();update();
+}).catch(()=>{$('#out').innerHTML='<p class="empty">Die Produkte konnten nicht geladen werden. Öffne die Seite über deine Internetadresse, nicht per Doppelklick auf die Datei.</p>'});
+</script>
+</body>
+</html>
